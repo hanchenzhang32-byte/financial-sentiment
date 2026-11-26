@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+
+# data and model weights (downloaded / produced by the scripts)
+data/
+models/
+*.safetensors
+*.bin
+*.pt
+*.zip
+
+# environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+logs/
+.cache/
+
+# per-sentence prediction files contain the full test set text; regenerate with run.sh
+results/predictions/*.csv

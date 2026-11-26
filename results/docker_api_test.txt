@@ -1,0 +1,10 @@
+# Docker API test, 2026-11-26
+POST /predict  Operating profit rose to EUR 13.1 mn from EUR 8.7 mn in the same period last year .
+{"label":"positive","probabilities":{"negative":0.0108,"neutral":0.014,"positive":0.9752}}
+
+POST /predict  Net sales fell by 30 % and the company cut 200 jobs .
+{"label":"negative","probabilities":{"negative":0.9751,"neutral":0.0198,"positive":0.0051}}
+
+POST /predict  The company is headquartered in Helsinki .
+{"label":"neutral","probabilities":{"negative":0.0052,"neutral":0.9768,"positive":0.018}}
+

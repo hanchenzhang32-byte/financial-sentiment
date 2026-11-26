@@ -1,0 +1,8 @@
+split,agreement_is_100,negative,neutral,positive,All
+test,False,44,222,117,383
+test,True,45,207,86,338
+train,False,211,1026,550,1787
+train,True,212,963,398,1573
+val,False,46,219,118,383
+val,True,46,206,85,337
+All,,604,2843,1354,4801

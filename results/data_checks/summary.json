@@ -1,0 +1,35 @@
+{
+  "nesting": {
+    "rows_per_file": {
+      "50": 4846,
+      "66": 4217,
+      "75": 3453,
+      "100": 2264
+    },
+    "unique_sentences_per_file": {
+      "50": 4838,
+      "66": 4211,
+      "75": 3448,
+      "100": 2259
+    },
+    "66_subset_of_50": true,
+    "75_subset_of_66": true,
+    "100_subset_of_75": true,
+    "label_mismatch_50_vs_100": 0
+  },
+  "duplicates": {
+    "rows_before": 4846,
+    "exact_duplicate_rows": 8,
+    "rows_in_duplicate_groups": 73,
+    "near_duplicate_pairs_found": 37,
+    "groups_with_conflicting_labels": 8,
+    "rows_dropped_for_conflict": 16,
+    "rows_after": 4801
+  },
+  "split_sizes": {
+    "train": 3360,
+    "test": 721,
+    "val": 720
+  },
+  "sentences_in_more_than_one_split": 0
+}
