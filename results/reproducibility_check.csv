@@ -1,0 +1,13 @@
+run,macro_f1_run1,macro_f1_run2,difference
+claude_zero_shot,0.8535,0.8467,-0.0068
+distilbert_seed1,0.8303,0.8298,-0.0005
+distilbert_seed2,0.8402,0.8415,0.0013
+distilbert_seed3,0.8402,0.8402,0.0
+finbert_no_finetune,0.8774,0.8774,0.0
+finbert_seed1,0.8729,0.8729,0.0
+finbert_seed2,0.8791,0.8791,0.0
+finbert_seed3,0.8717,0.8717,0.0
+lstm_seed1,0.6788,0.6788,0.0
+lstm_seed2,0.6605,0.6605,0.0
+lstm_seed3,0.668,0.668,0.0
+tfidf_logreg,0.7479,0.7479,0.0

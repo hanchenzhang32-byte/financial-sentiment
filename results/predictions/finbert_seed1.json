@@ -5,7 +5,7 @@
   "val_f1_per_epoch": [
     0.9036,
     0.8706,
-    0.8671
+    0.8684
   ],
-  "train_seconds": 263.6
+  "train_seconds": 359.0
 }

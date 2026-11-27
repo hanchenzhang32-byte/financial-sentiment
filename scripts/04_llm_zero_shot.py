@@ -82,7 +82,9 @@ def main():
     load_dotenv(ROOT / ".env")
     import anthropic
 
-    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
+    # reads ANTHROPIC_API_KEY from the environment; the timeout stops a dropped connection
+    # (for example after the laptop sleeps) from hanging forever, and failed requests are retried
+    client = anthropic.Anthropic(timeout=60, max_retries=5)
     wall_start = time.time()
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda s: classify(client, s), test.sentence))

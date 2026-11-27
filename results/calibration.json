@@ -1,6 +1,6 @@
 {
   "model": "finbert_seed1",
-  "ece_10_bins": 0.03656168685045389,
+  "ece_10_bins": 0.036525601528884614,
   "tfidf_logreg_ece_10_bins": 0.03522372866958328,
   "bins": [
     {
@@ -8,42 +8,42 @@
       "bin_high": 0.5,
       "count": 2,
       "accuracy": 0.5,
-      "mean_confidence": 0.46183645725250244
+      "mean_confidence": 0.4621312767267227
     },
     {
       "bin_low": 0.5,
       "bin_high": 0.6000000000000001,
-      "count": 25,
-      "accuracy": 0.52,
-      "mean_confidence": 0.5494678139686584
+      "count": 26,
+      "accuracy": 0.5,
+      "mean_confidence": 0.5510953664779663
     },
     {
       "bin_low": 0.6000000000000001,
       "bin_high": 0.7000000000000001,
-      "count": 32,
-      "accuracy": 0.53125,
-      "mean_confidence": 0.646259443834424
+      "count": 31,
+      "accuracy": 0.5483870967741935,
+      "mean_confidence": 0.647408087407389
     },
     {
       "bin_low": 0.7000000000000001,
       "bin_high": 0.8,
-      "count": 54,
-      "accuracy": 0.6666666666666666,
-      "mean_confidence": 0.7513401982960878
+      "count": 55,
+      "accuracy": 0.6727272727272727,
+      "mean_confidence": 0.7522720336914063
     },
     {
       "bin_low": 0.8,
       "bin_high": 0.9,
-      "count": 97,
-      "accuracy": 0.7628865979381443,
-      "mean_confidence": 0.8555465273021423
+      "count": 96,
+      "accuracy": 0.7604166666666666,
+      "mean_confidence": 0.8559311100592216
     },
     {
       "bin_low": 0.9,
       "bin_high": 1.0,
       "count": 511,
       "accuracy": 0.9765166340508806,
-      "mean_confidence": 0.9602597500480085
+      "mean_confidence": 0.9602412082211146
     }
   ]
 }

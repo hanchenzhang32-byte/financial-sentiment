@@ -3,7 +3,7 @@
   "run": "finbert_seed1",
   "model_dir": "models/finbert",
   "mean_val_macro_f1": {
-    "DistilBERT": 0.8426462853726956,
+    "DistilBERT": 0.8414679340478264,
     "FinBERT": 0.8951320466042318
   }
 }

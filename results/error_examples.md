@@ -21,11 +21,11 @@ Error rate by annotator agreement:
 
 | Sentence | True | Predicted | Confidence | Agreement |
 |---|---|---|---|---|
-| Pearl Plaza LLC , the joint venture of SRV and Shanghai Industrial Investment Holdings Co Ltd , has concluded the investment decision on construction of the first phase of the shopping center in Saint Petersburg , Russia . | positive | neutral | 0.926 | 66% |
+| Pearl Plaza LLC , the joint venture of SRV and Shanghai Industrial Investment Holdings Co Ltd , has concluded the investment decision on construction of the first phase of the shopping center in Saint Petersburg , Russia . | positive | neutral | 0.927 | 66% |
 | Etteplan targets to employ at least 20 people in Borl+ñnge . | positive | neutral | 0.925 | 66% |
-| Nokia Corp of Finland Tuesday said it has received a unified device managment contract with Finnish operator Elisa Oyj . | neutral | positive | 0.918 | 50% |
-| Because expenditures must be justified to pass budget approval hurdles , we believe our RoP model can help make it easier for IT and IT security practitioners to make the business case for acquiring enabling security technologies and related control activities . | neutral | positive | 0.869 | 75% |
-| Lemminkainen Oyj said that it has signed credit agreements with Nordea Bank STO : NDA , Pohjola Bank HEL : POH1S , Sampo Bank HEL : SAMAS and Svenska Handelsbanken STO : SHB A . | neutral | positive | 0.848 | 50% |
+| Nokia Corp of Finland Tuesday said it has received a unified device managment contract with Finnish operator Elisa Oyj . | neutral | positive | 0.917 | 50% |
+| Because expenditures must be justified to pass budget approval hurdles , we believe our RoP model can help make it easier for IT and IT security practitioners to make the business case for acquiring enabling security technologies and related control activities . | neutral | positive | 0.868 | 75% |
+| Lemminkainen Oyj said that it has signed credit agreements with Nordea Bank STO : NDA , Pohjola Bank HEL : POH1S , Sampo Bank HEL : SAMAS and Svenska Handelsbanken STO : SHB A . | neutral | positive | 0.847 | 50% |
 
 ## mixed news (good and bad in one sentence)
 
@@ -34,14 +34,14 @@ Error rate by annotator agreement:
 | Operating profit for the six-month period decreased from EUR111 .9 m , while sales increased from EUR1 ,275 m , as compared to the corresponding period in 2006 . | neutral | negative | 0.975 | 66% |
 | Finnish power supply solutions and systems provider Efore Oyj said its net loss widened to 3.2 mln euro $ 4.2 mln for the first quarter of fiscal 2006-2007 ending October 31 , 2007 from 900,000 euro $ 1.2 mln for the same period of fiscal 2005-06 . | negative | positive | 0.968 | 100% |
 | Sales in local currencies decreased by 0.5 percent while the number of subscribers rose by 12.7 million to a total of 147.6 million at the end of fourth quarter , the company said . | neutral | negative | 0.929 | 75% |
-| - Among other Finnish shares traded in the US , Stora Enso closed 0.33 pct lower at 12.11 eur , UPM-Kymmene was up 0.28 pct at 18.10 eur , and Metso was down 0.13 pct at 31.06 eur . | neutral | negative | 0.884 | 66% |
+| - Among other Finnish shares traded in the US , Stora Enso closed 0.33 pct lower at 12.11 eur , UPM-Kymmene was up 0.28 pct at 18.10 eur , and Metso was down 0.13 pct at 31.06 eur . | neutral | negative | 0.882 | 66% |
 | However , the suspect stole his burgundy Nissan Altima . | negative | neutral | 0.782 | 50% |
 
 ## negation
 
 | Sentence | True | Predicted | Confidence | Agreement |
 |---|---|---|---|---|
-| The new location is n't the only change Wellmont has in store for its air transport service . | neutral | positive | 0.535 | 100% |
+| The new location is n't the only change Wellmont has in store for its air transport service . | neutral | positive | 0.536 | 100% |
 
 ## numbers / change in a figure
 
@@ -57,7 +57,7 @@ Error rate by annotator agreement:
 
 | Sentence | True | Predicted | Confidence | Agreement |
 |---|---|---|---|---|
-| The board further said the company omitted to tender for a substantial part of the works and as such they had rightfully been found non-responsive by the evaluation team . | neutral | negative | 0.931 | 75% |
+| The board further said the company omitted to tender for a substantial part of the works and as such they had rightfully been found non-responsive by the evaluation team . | neutral | negative | 0.93 | 75% |
 | The terms of the aforementioned funding are considerably below the Bank 's current CDS levels in the market and have a maturity ranging from 1 to 7.5 years . | negative | neutral | 0.916 | 50% |
 | Three students from Universiti Sains Malaysia have won a study trip to Helsinki . | neutral | positive | 0.9 | 66% |
 | In addition , Lehdentekijat Oy will start producing a new membership magazine , Viisas Raha ( Wise Money ) for the Association . | positive | neutral | 0.892 | 50% |

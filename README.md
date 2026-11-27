@@ -5,9 +5,9 @@
 **Short answer** (all numbers come from files in [`results/`](results/)):
 
 - Fine-tuned DistilBERT (macro-F1 **0.837 ± 0.006** over 3 seeds) clearly beats TF-IDF + logistic regression (**0.748**) and a BiLSTM trained from scratch (**0.669 ± 0.009**).
-- Claude Opus 5.5 with no training at all (zero-shot) scores **0.853**, slightly above fine-tuned DistilBERT, at about **$1.44 per 1,000 sentences**.
+- Claude Opus 5.5 with no training at all (zero-shot) scores **0.847**, slightly above fine-tuned DistilBERT, at about **$1.45 per 1,000 sentences**.
 - FinBERT gets the highest scores (**0.875 ± 0.004** fine-tuned, **0.877** without any fine-tuning), but it was originally trained on this same dataset, so its score is not a fair comparison (see [Limitations](#limitations)).
-- **Label quality matters a lot.** Every model scores far higher on sentences that all annotators agreed on (DistilBERT: 0.952) than on the rest (0.738). The best model gets **3.0%** of 100%-agreement sentences wrong but **34.8%** of 50%-agreement sentences.
+- **Label quality matters a lot.** Every model scores far higher on sentences that all annotators agreed on (DistilBERT: 0.952) than on the rest (0.739). The best model gets **3.0%** of 100%-agreement sentences wrong but **34.8%** of 50%-agreement sentences.
 
 ![Model comparison](results/model_comparison.png)
 
@@ -47,7 +47,7 @@ These checks matter most, because a mistake here makes every later number wrong.
 | FinBERT (no fine-tuning) | FinBERT exactly as downloaded | None. Used as a leakage check |
 | Claude Opus 5.5 | Zero-shot LLM through the Anthropic API | None. A short instruction plus the sentence; test set only |
 
-Transformers were trained on Apple MPS (M4). One run took 3.6 to 4.0 minutes for DistilBERT and 4.4 to 6.9 minutes for FinBERT.
+Transformers were trained on Apple MPS (M4). In the final run, DistilBERT runs took 4.6 to 6.1 minutes and FinBERT seeds 1 and 2 took 6.0 and 7.8 minutes. The time saved for FinBERT seed 3 includes hours when the Mac was asleep, so it is not a real training time.
 
 ## Results
 
@@ -57,16 +57,16 @@ Test set, 721 sentences. Mean ± standard deviation over 3 seeds where there are
 |---|---|---|---|---|---|
 | TF-IDF + LogReg | 1 | 0.748 | 0.793 | 0.869 | 0.634 |
 | BiLSTM | 3 | 0.669 ± 0.009 | 0.731 ± 0.011 | 0.803 ± 0.016 | 0.546 ± 0.006 |
-| DistilBERT | 3 | 0.837 ± 0.006 | 0.851 ± 0.004 | 0.952 ± 0.000 | 0.738 ± 0.011 |
+| DistilBERT | 3 | 0.837 ± 0.006 | 0.852 ± 0.005 | 0.952 ± 0.000 | 0.739 ± 0.012 |
 | FinBERT ⚠ | 3 | 0.875 ± 0.004 | 0.887 ± 0.001 | 0.960 ± 0.001 | 0.801 ± 0.008 |
 | FinBERT, no fine-tuning ⚠ | 1 | 0.877 | 0.889 | 0.953 | 0.814 |
-| Claude Opus 5.5 (zero-shot) | 1 | 0.853 | 0.856 | 0.947 | 0.773 |
+| Claude Opus 5.5 (zero-shot) | 1 | 0.847 | 0.849 | 0.944 | 0.763 |
 
 ⚠ FinBERT was trained on Financial PhraseBank before we downloaded it (see Limitations).
 
-**Claude API** ([`claude_zero_shot.json`](results/predictions/claude_zero_shot.json)): 721 sentences, total cost **$1.04**, **$1.44 per 1,000 sentences**, **1.01 s** average per request (0.13 s per sentence with 8 requests in parallel). Every answer could be parsed, with 0 refusals. A 20-sentence trial run before the full run cost another $0.02.
+**Claude API** ([`claude_zero_shot.json`](results/predictions/claude_zero_shot.json)): 721 sentences, total cost **$1.04**, **$1.45 per 1,000 sentences**, **0.96 s** average per request (0.12 s per sentence with 8 requests in parallel). Every answer could be parsed, with 0 refusals. A 20-sentence trial run before the first full run cost another $0.02 ([`claude_zero_shot_first20.json`](results/predictions/claude_zero_shot_first20.json)).
 
-**Confusion matrices.** The best model (FinBERT seed 1) mostly mixes up neutral and positive (27 neutral sentences called positive, 28 positive called neutral). Claude labels many neutral sentences as positive (62 of 429), which is why its accuracy is lower than its macro-F1 might suggest. See [`confusion_matrix_finbert.png`](results/confusion_matrix_finbert.png) and [`confusion_matrix_claude_opus_5_5_zero_shot.png`](results/confusion_matrix_claude_opus_5_5_zero_shot.png).
+**Confusion matrices.** The best model (FinBERT seed 1) mostly mixes up neutral and positive (27 neutral sentences called positive, 28 positive called neutral). Claude's most common mistake is calling neutral sentences positive (63 of 429). See [`confusion_matrix_finbert.png`](results/confusion_matrix_finbert.png) and [`confusion_matrix_claude_opus_5_5_zero_shot.png`](results/confusion_matrix_claude_opus_5_5_zero_shot.png).
 
 **Errors** ([`error_examples.md`](results/error_examples.md)). The best model makes 81 errors on 721 test sentences. Grouped with simple keyword rules: 14 involve numbers or a change in a figure (for example "net loss widened to 3.2 mln euro" called positive), 12 are business events where it is unclear whether the news is positive or just neutral (orders, deals, investments), 6 mix good and bad news in one sentence, 1 involves negation, and 48 have none of these patterns. The file shows 16 real examples.
 
@@ -86,7 +86,7 @@ Test set, 721 sentences. Mean ± standard deviation over 3 seeds where there are
 ## What I learned
 
 - **Pre-training is the big win.** The jump from TF-IDF (0.748) to DistilBERT (0.837) is far larger than the differences between the transformers. With only 3,360 training sentences, an LSTM learned from scratch was worse than TF-IDF.
-- **An LLM with no training is competitive.** Claude zero-shot (0.853) slightly beat fine-tuned DistilBERT with no training data at all, but it costs money for every prediction and is slower than a local model.
+- **An LLM with no training is competitive.** Claude zero-shot (0.847) slightly beat fine-tuned DistilBERT with no training data at all, but it costs money for every prediction and is slower than a local model.
 - **Check whether your pre-trained model has seen your test data.** FinBERT without any fine-tuning already scored 0.877, and fine-tuning it on our split did not improve it (0.875 ± 0.004). That is a sign the model had already learned this dataset.
 - **Many "errors" are disagreements about the label.** The error rate climbs from 3.0% to 34.8% as annotator agreement falls, and 8 sentence groups in the raw data carry conflicting labels. A large part of what is left is label noise, not model failure.
 - **Data checks change the results.** Because the four versions are nested, splitting each one on its own would leak test sentences into training. Building one table first prevents that.
@@ -108,7 +108,7 @@ Optional, for the Claude step (costs about $1). The key is read from the environ
 echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env
 ```
 
-Rerun everything (data, all models, analysis, tests; about 40 minutes on an M4):
+Rerun everything (data, all models, analysis, tests; roughly 40 to 50 minutes on an M4, so keep the laptop plugged in and awake):
 
 ```bash
 ./run.sh
@@ -141,6 +141,14 @@ The output above is from a real test of the Docker container ([`docker_api_test.
 
 15 tests: no sentence in two splits, split sizes, no duplicates left, the duplicate rules, the prediction function, and the API (bad input returns HTTP 400).
 
+## Reproducibility check
+
+I ran `run.sh` a second time from a clean state (no saved results or models) and compared every result file with the first run ([`reproducibility_check.csv`](results/reproducibility_check.csv); first Claude run: [`claude_zero_shot_run1.json`](results/predictions/claude_zero_shot_run1.json)):
+
+- **Identical:** data checks and split, TF-IDF, all 3 BiLSTM seeds, all 3 FinBERT seeds, FinBERT without fine-tuning, and the error rates by agreement level.
+- **Tiny differences:** DistilBERT seeds moved by at most 0.0013 macro-F1 (the Apple GPU is not fully deterministic), so the mean stayed 0.837.
+- **Claude** went from 0.853 in the first run to 0.847 in this one, with the same prompt. An API model is not fully deterministic, so its result should be read as roughly 0.85. The README shows the second run.
+
 ## Project structure
 
 ```
@@ -159,5 +167,5 @@ results/   every number and chart in this README; predictions/ has the metrics o
 - **Small dataset.** 721 test sentences, and only 89 negative ones, so one or two predictions move the scores. The standard deviations cover seeds only, not different data splits.
 - **Older news.** The sentences come from news about Finnish companies, and the years they mention are mostly in the late 2000s, so language and topics may differ from news today.
 - **Labels are opinions.** Sentiment here means the annotators' view of the effect on the company's stock price. At 50% agreement, almost half the annotators disagreed with the label.
-- **Claude results.** One run with one prompt, no prompt tuning, and the model is updated over time, so the result may change. The LLM returns a label, not a probability, so it is not part of the calibration analysis.
+- **Claude results.** One prompt and two runs (0.853 and 0.847), no prompt tuning, and the model is updated over time, so the result may change. The LLM returns a label, not a probability, so it is not part of the calibration analysis.
 - **Error types** come from simple keyword rules, not careful manual labelling.
