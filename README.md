@@ -1,5 +1,7 @@
 # Financial News Sentiment with Transformers
 
+[![CI](https://github.com/hanchenzhang32-byte/financial-sentiment/actions/workflows/ci.yml/badge.svg)](https://github.com/hanchenzhang32-byte/financial-sentiment/actions/workflows/ci.yml)
+
 **Question:** On short sentences from financial news, does a fine-tuned transformer beat simpler models and a large language model used with no training? And how much does label quality (how far human annotators agreed) change the results?
 
 **Short answer** (all numbers come from files in [`results/`](results/)):
